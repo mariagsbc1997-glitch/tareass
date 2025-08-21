@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Stripe Test</title>
+</head>
+<body>
+  <button id="checkout-button">Pagar $50</button>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+
+    const stripe = Stripe ('pk_test_51RyMPS1Y17COlJMm3SfPtgIsI9jPaeyaix6SAiqFEcdnawW19204OKdXA8H9iQgpfKDm7N3dgbd657dShVkPZ9QC00g2PEnGne');
+    const checkoutButton = document.getElementById('checkout-button');
+
+    document.getElementById('checkout-button').addEventListener('click', async () => {
+      const response = await fetch('http://localhost:4243/create-checkout-session', {
+        method: 'POST',
+      });
+      const session = await response.json();
+      window.location = session.url; 
+    });
+  </script>
+</body>
+</html>
