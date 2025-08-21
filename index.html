@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Jumper Store Chile</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>The Jumper Store</h1>
+    <nav>
+      <ul>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div id="boton-carrito">🛒</div>
+  </header>
+
+  <main>
+    <section class="contenedor-productos"></section>
+  </main>
+
+  <!-- aca el carrito flotante-->
+  <div id="carrito-flotante" class="oculto">
+    <div class="carrito-header">
+      <h3>Carrito</h3>
+      <span id="cerrar-carrito">✖</span>
+    </div>
+    <ul id="lista-carrito"></ul>
+    <p id="total">Total: $0</p>
+    <div class="acciones-carrito">
+      <button id="vaciar-carrito">Vaciar</button>
+      <button id="btn-pagar" class="primary">Pagar</button>
+    </div>
+    <p id="estado-login"></p>
+  </div>
+
+  <section id="login">
+    <h2>Iniciar sesión</h2>
+    <input type="email" id="login-email" placeholder="Email">
+    <input type="password" id="login-pass" placeholder="Contraseña">
+    <button id="btn-login">Entrar</button>
+    <button id="btn-logout" style="display:none">Salir</button>
+    <p id="login-msg"></p>
+  </section>
+<section id="contacto" class="contacto">
+    <h2>Contáctanos</h2>
+    <form>
+      <input type="text" id="input" placeholder="Tu nombre" required>
+      <input type="email" placeholder="Tu email" required>
+      <textarea placeholder="Mensaje"></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+   <div class="col redes-sociales">
+  
+   <a href="#"><img src="img/instagram-.webp" alt="Instagram"></a>
+<a href="#"><img src="img/wsap.png" alt="WhatsApp"></a>
+  </div>
+  <footer>
+    <p>&copy; 2025 The Jumper Store. Todos los derechos reservados.</p>
+    <p>Diseñado por María Gabriela</p>
+  </footer>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="productos.js"></script>
+  <script src="script.js"></script>
+ <script src="https://js.stripe.com/v3/"></script>
+<script>
+    const stripe = Stripe('pk_test_51RyMPS1Y17COlJMm3SfPtgIsI9jPaeyaix6SAiqFEcdnawW19204OKdXA8H9iQgpfKDm7N3dgbd657dShVkPZ9QC00g2PEnGne');
+    const checkoutButton = document.getElementById('checkout-button');
+
+    checkoutButton.addEventListener('click', async () => {
+      try {
+        const response = await fetch('http://localhost:4243/create-checkout-session', {
+          method: 'POST',
+        });
+
+        if (!response.ok) {
+          throw new Error('Error en el backend al crear la sesión de pago');
+        }
+
+        const session = await response.json();
+        window.location = session.url;
+      } catch (err) {
+        console.error(err);
+        alert('No se pudo iniciar el pago. Revisa la consola.');
+      }
+    });
+  </script>
+</body>
+</html>
